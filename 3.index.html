@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCHOR HUNTER · 3D aesthetic</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            background: #030712;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+            color: #ccffee;
+            perspective: 1200px;
+        }
+
+        /* 3D animated background layers */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 30% 40%, #0b3f32 0%, transparent 30%),
+                        repeating-linear-gradient(45deg, rgba(0, 255, 180, 0.02) 0px, rgba(0, 255, 180, 0.02) 2px, transparent 2px, transparent 8px),
+                        linear-gradient(145deg, #02100c 0%, #0a211c 80%, #021614 100%);
+            filter: blur(2px);
+            z-index: -2;
+            animation: drift 28s infinite alternate ease-in-out;
+            transform-style: preserve-3d;
+            transform: translateZ(-50px) scale(1.2);
+        }
+
+        /* floating binary particles */
+        body::after {
+            content: "0100 0110 0100 0011 0100 1000 0101 0010 0100 1110 0100 0011 0100 1000 0100 1111 0101 0010";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 0.8rem;
+            color: rgba(60, 255, 160, 0.06);
+            white-space: nowrap;
+            overflow: hidden;
+            text-shadow: 0 0 5px #2feea0;
+            letter-spacing: 6px;
+            z-index: -1;
+            transform: rotateX(15deg) translateZ(-20px);
+            animation: slideBinary 40s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateZ(-80px) rotate(0deg) scale(1.3); }
+            50% { transform: translateZ(-30px) rotate(1deg) scale(1.2); }
+            100% { transform: translateZ(-80px) rotate(-1deg) scale(1.3); }
+        }
+
+        @keyframes slideBinary {
+            0% { transform: translateX(-20%) rotateX(12deg) translateZ(-20px); }
+            100% { transform: translateX(-50%) rotateX(12deg) translateZ(-20px); }
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+            animation: containerFloat 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes containerFloat {
+            0% { transform: translateZ(0px) rotateY(0deg); }
+            100% { transform: translateZ(25px) rotateY(0.5deg); }
+        }
+
+        /* 3D card style with depth */
+        .section {
+            background: rgba(6, 20, 18, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(80, 255, 180, 0.25);
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.1) inset, 0 0 30px rgba(0, 200, 150, 0.2);
+            transition: all 0.25s;
+            transform-style: preserve-3d;
+            transform: translateZ(5px) rotateX(0.2deg);
+        }
+
+        .section:hover {
+            border-color: #4fffc0;
+            box-shadow: 0 40px 60px -12px #062a24, 0 0 25px #36f5b0;
+            transform: translateZ(25px) rotateX(0deg) scale(1.01);
+        }
+
+        .prompt {
+            color: #a0ffd0;
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #2a8068;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 5px #3ce0a0;
+        }
+
+        /* HIGHLIGHTED NAME WITH 3D PULSE */
+        .hero-name {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #fff8e7;
+            text-transform: uppercase;
+            background: linear-gradient(145deg, #b5fff0, #a0ffc0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px #30ffb0, 0 0 30px #10a070, 6px 8px 0 rgba(0, 30, 20, 0.9);
+            margin-bottom: 0.2rem;
+            transform-style: preserve-3d;
+            animation: nameGlitch 3s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes nameGlitch {
+            0% { transform: translateZ(10px) skew(0deg); text-shadow: 6px 8px 0 #052a1f, -2px -2px 0 #3fffb0, 0 0 30px #20f090; }
+            50% { transform: translateZ(30px) skew(0.5deg); text-shadow: 10px 12px 0 #03221a, -4px -4px 0 #70ffc0, 0 0 55px #40ffb0; }
+            100% { transform: translateZ(10px) skew(-0.2deg); text-shadow: 4px 5px 0 #05261e, -1px -1px 0 #28ffa8, 0 0 40px #10eea0; }
+        }
+
+        .root-tag {
+            background: rgba(10, 35, 30, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 1rem 0 1.8rem;
+            font-size: 1.2rem;
+            border: 1px solid #40cc90;
+            color: #dbffee;
+            box-shadow: 0 0 30px #2ad694, 0 10px 20px -5px black;
+        }
+
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin: 20px 0 10px;
+        }
+
+        .badge {
+            background: rgba(10, 40, 35, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid #30b386;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 1rem;
+            color: #ebfff0;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -8px #000000;
+            transform: translateZ(2px);
+        }
+
+        .badge i {
+            color: #4ae6a8;
+            margin-right: 8px;
+        }
+
+        .badge:hover {
+            background: #1b5a4a;
+            border-color: #a2ffd0;
+            transform: translateZ(20px) scale(1.05);
+            box-shadow: 0 0 25px #30f0b0;
+        }
+
+        .command {
+            color: #ffe28c;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 1.8rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #50f0b0;
+            padding-left: 18px;
+            text-shadow: 2px 2px 0 #1b4a33;
+            transform-style: preserve-3d;
+        }
+
+        .progress-bg {
+            background: #122e28;
+            height: 14px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #1eaa7a;
+            box-shadow: inset 0 2px 5px #000000;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #2ad694, #aeffd5);
+            height: 100%;
+            border-radius: 30px;
+            box-shadow: 0 0 18px #44ffb0;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+
+        .project-card {
+            background: rgba(10, 35, 30, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid #279e7a;
+            border-radius: 30px;
+            padding: 1.8rem 1.2rem;
+            transition: 0.25s;
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 25px -10px #030f0c;
+        }
+
+        .project-card:hover {
+            border-color: #88ffc8;
+            transform: translateZ(35px) rotateY(0.8deg) scale(1.02);
+            box-shadow: 0 0 35px #4eefb2;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f3ffe8;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-title i {
+            color: #52e0a8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            margin: 25px 0 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(10, 45, 38, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 12px 30px 12px 24px;
+            border-radius: 60px;
+            border: 1px solid #2bb588;
+            transition: 0.2s;
+            transform-style: preserve-3d;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contact-item:hover {
+            background: #186a54;
+            border-color: #b2ffe0;
+            transform: translateZ(35px) scale(1.04);
+            box-shadow: 0 0 30px #40ffc0;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #60f0c0;
+        }
+
+        .footer-note {
+            text-align: right;
+            color: #62b59a;
+            margin-top: 30px;
+            border-top: 1px solid #25876b;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* 3D moving effects everywhere */
+        .section, .badge, .project-card, .contact-item {
+            transition: transform 0.2s, box-shadow 0.3s, border-color 0.2s;
+        }
+
+        hr {
+            border: 1px solid #1f7f64;
+        }
+
+        @media (max-width: 550px) {
+            .hero-name { font-size: 2.4rem; }
+        }
+
+        /* extra 3D floating on icons */
+        .fa-shield-halved, .fa-terminal, .fa-code-branch {
+            filter: drop-shadow(0 0 6px #28f0b0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with HIGHLIGHTED NAME "ANCHOR HUNTER" -->
+        <div class="section">
+            <div class="prompt"><i class="fas fa-terminal"></i> root@anchor:~$ id</div>
+            <!-- Highlighted name with 3D animation -->
+            <div class="hero-name">ANCHOR HUNTER</div>
+
+            <div class="root-tag"><i class="fas fa-id-card"></i> FATHERANCHOR · handle: ANCHOR HUNTER</div>
+
+            <div class="prompt"><i class="fas fa-file-code"></i> root@anchor:~$ cat bio.txt</div>
+            <div class="badge-grid">
+                <span class="badge"><i class="fas fa-shield-halved"></i> Hacker + Coder + Developer</span>
+                <span class="badge"><i class="fas fa-globe"></i> Master of All Coding Languages</span>
+                <span class="badge"><i class="fas fa-lock"></i> Cybersecurity Specialist</span>
+                <span class="badge"><i class="fas fa-layer-group"></i> Full Stack Developer</span>
+                <span class="badge"><i class="fas fa-user-secret"></i> Ethical Hacker</span>
+                <span class="badge"><i class="fas fa-brain"></i> AI/ML Enthusiast</span>
+            </div>
+            <div style="margin-top: 25px; color: #c2ffe6; background: rgba(0, 35, 25, 0.5); backdrop-filter: blur(4px); padding: 10px 20px; border-radius: 60px; display: inline-block; border: 1px solid #30c090;">
+                <i class="fas fa-circle" style="color: #3aedb0; font-size: 0.8rem;"></i> Status: 3D ACTIVE | Depth: 100%
+            </div>
+        </div>
+
+        <!-- SKILL_SET -->
+        <div class="section">
+            <div class="command"><i class="fas fa-code-branch"></i> &lt;SKILL_SET depth="3D"/&gt;</div>
+            <p style="margin-bottom: 2rem; color: #c0f2e0;">Full‑stack wizard with 3D‑enhanced proficiency</p>
+
+            <h3 style="color:#d8ffee; margin-bottom: 15px;"><i class="fas fa-code"></i> WEB DEVELOPMENT</h3>
+            <div class="skill-item">
+                <div class="skill-header"><span>HTML5/CSS3</span><span>98%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:98%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>JavaScript</span><span>96%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:96%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>React.js</span><span>95%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:95%"></div></div>
+            </div>
+
+            <h3 style="color:#d8ffee; margin: 25px 0 15px;"><i class="fas fa-server"></i> BACKEND</h3>
+            <div class="skill-item">
+                <div class="skill-header"><span>Node.js</span><span>94%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:94%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>Python</span><span>92%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:92%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>PHP</span><span>88%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:88%"></div></div>
+            </div>
+
+            <h3 style="color:#d8ffee; margin: 25px 0 15px;"><i class="fas fa-shield"></i> CYBERSECURITY</h3>
+            <div class="skill-item">
+                <div class="skill-header"><span>Ethical Hacking</span><span>90%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>Pen Testing</span><span>87%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:87%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>Network Security</span><span>85%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:85%"></div></div>
+            </div>
+
+            <h3 style="color:#d8ffee; margin: 25px 0 15px;"><i class="fas fa-cloud"></i> MOBILE & CLOUD</h3>
+            <div class="skill-item">
+                <div class="skill-header"><span>React Native</span><span>86%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:86%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>AWS</span><span>82%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:82%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-header"><span>Firebase</span><span>88%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width:88%"></div></div>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section">
+            <div class="command"><i class="fas fa-terminal"></i> &lt;PROJECTS depth="3D"/&gt;</div>
+            <p style="margin-bottom: 25px; color: #c0f2e0;">Latest works from the 3D battlefield</p>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-title"><i class="fas fa-robot"></i> AI SECURITY SUITE</div>
+                    <div class="project-desc">Advanced AI-powered security system with real‑time threat detection & automated countermeasures.</div>
+                    <div class="project-tech">
+                        <span class="badge" style="padding: 4px 12px;">Python</span>
+                        <span class="badge" style="padding: 4px 12px;">TensorFlow</span>
+                        <span class="badge" style="padding: 4px 12px;">React</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title"><i class="fas fa-dragon"></i> CYBER RPG GAME</div>
+                    <div class="project-desc">Multiplayer RPG set in a cyberpunk universe with blockchain integration & NFT assets.</div>
+                    <div class="project-tech">
+                        <span class="badge" style="padding: 4px 12px;">Unity</span>
+                        <span class="badge" style="padding: 4px 12px;">C#</span>
+                        <span class="badge" style="padding: 4px 12px;">Web3.js</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title"><i class="fas fa-screwdriver-wrench"></i> PEN TESTING TOOLKIT</div>
+                    <div class="project-desc">Comprehensive framework with automated vulnerability scanning & reporting modules.</div>
+                    <div class="project-tech">
+                        <span class="badge" style="padding: 4px 12px;">Python</span>
+                        <span class="badge" style="padding: 4px 12px;">Bash</span>
+                        <span class="badge" style="padding: 4px 12px;">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT with active links & 3D effects -->
+        <div class="section">
+            <div class="command"><i class="fas fa-address-card"></i> &lt;CONTACT depth="3D"/&gt;</div>
+            <p style="margin-bottom: 25px; color: #c0f2e0;">Ready to collaborate — movement in depth</p>
+
+            <div class="contact-links">
+                <!-- Telegram -->
+                <a href="https://t.me/ANCHORFATHER" target="_blank" class="contact-item">
+                    <i class="fab fa-telegram-plane"></i>
+                    <div class="contact-info">
+                        <span class="contact-handle" style="font-weight: 700; font-size: 1.2rem;">@ANCHORFATHER</span>
+                        <span class="contact-action" style="color: #b0ffd0;">Message Me</span>
+                    </div>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/sandhu___1421?igsh=aG0zZ3kzejhpOW0z" target="_blank" class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div class="contact-info">
+                        <span class="contact-handle" style="font-weight: 700; font-size: 1.2rem;">sandhu___1421</span>
+                        <span class="contact-action" style="color: #b0ffd0;">Follow Me</span>
+                    </div>
+                </a>
+            </div>
+
+            <p style="margin-top: 30px; color: #b8f2da; padding: 15px 0; border-left: 3px solid #40ddb0; padding-left: 22px; backdrop-filter: blur(2px);">
+                <i class="fas fa-envelope-open-text" style="margin-right: 10px;"></i>
+                For 3D collaborations or illegal‑aesthetic projects — ping me.
+            </p>
+            <hr>
+            <div class="footer-note">
+                <i class="fas fa-cube"></i> ANCHOR HUNTER — 0x7F // depth: 100% // illegal 3D aesthetic
+            </div>
+        </div>
+    </div>
+</body>
+</html>
